@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"> <!-- root element: declares language as English -->
+<head> <!-- head contains page metadata and styles -->
+  <meta charset="utf-8"> <!-- character encoding for the document -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- responsive viewport for mobile -->
+  <title>Prodmast — Manufacturing Landing (HTML + CSS)</title> <!-- page title shown in browser tab -->
+
+  <style> /* start of CSS block, all styling is inside this tag */
+
+  /* ---------- Reset / Base styles ---------- */
+  /* remove default spacing on html and body */
+  html, body { margin: 0; padding: 0; } /* ensures consistent spacing across browsers */
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; /* set readable system font */
+         color: #0f1720; /* default dark text color */
+         background: #f7faf9; /* light gray background like the example */
+         line-height: 1.4; /* comfortable line height for text */
+  }
+
+  /* container centers page and limits width */
+  .container { width: 95%; max-width: 1100px; margin: 0 auto; } /* width control and centering */
+
+  /* ---------- Header / Navigation ---------- */
+  header { background: transparent; padding: 28px 0; } /* top spacing and transparent bg */
+  .nav { display: flex; align-items: center; justify-content: space-between; } /* space between logo and links */
+  .logo { font-weight: 700; color: #0b6b55; font-size: 20px; } /* simple brand styling */
+  nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; } /* horizontal menu */
+  nav a { text-decoration: none; color: #334155; font-weight: 600; } /* menu link appearance */
+  .cta { background: #0b6b55; color: #fff; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; } /* sign up button */
+
+  /* ---------- Hero Section ---------- */
+  .hero { padding: 56px 0; } /* spacing above and below hero */
+  .hero-grid { display: grid; grid-template-columns: 1fr 420px; gap: 32px; align-items: start; } /* two-column layout: text + side cards */
+  .hero h1 { margin: 0 0 12px 0; font-size: 40px; line-height: 1.05; color: #08251b; } /* main headline */
+  .hero p { margin: 0 0 16px 0; color: #475569; } /* subtitle text */
+  .hero-buttons { display: flex; gap: 12px; margin-top: 18px; } /* buttons row */
+  .btn-primary { background: #0b6b55; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; } /* primary button */
+  .btn-outline { background: transparent; border: 2px solid #0b6b55; color: #0b6b55; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; } /* outline button */
+
+  /* side cards in hero area */
+  .hero-cards { display: flex; flex-direction: column; gap: 12px; } /* stack small cards vertically */
+  .card { background: white; border-radius: 12px; padding: 14px; box-shadow: 0 6px 18px rgba(6, 10, 6, 0.06); } /* neutral card look */
+  .stat { font-size: 20px; font-weight: 800; color: #052b25; } /* big number style */
+  .stat-sub { font-size: 12px; color: #64748b; } /* small description under stat */
+
+  /* ---------- Services Section ---------- */
+  .services { margin: 40px 0; padding: 36px; background: #06332a; color: #e6fbf6; border-radius: 14px; } /* dark band with service cards */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } /* 3-column service boxes */
+  .service { background: rgba(255,255,255,0.03); padding: 18px; border-radius: 10px; min-height: 110px; } /* individual service card */
+  .service h3 { margin: 0 0 6px 0; font-size: 16px; } /* service title */
+  .service p { margin: 0; opacity: 0.9; font-size: 13px; } /* service description */
+
+  /* ---------- Benefits / Two Column ---------- */
+  .two-col { display: grid; grid-template-columns: 1fr 420px; gap: 28px; align-items: center; margin: 40px 0; } /* content + illustration */
+  .benefits { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 10px 30px rgba(2,6,8,0.04); } /* white content card */
+  .benefits h2 { margin-top: 0; } /* reset margin on heading */
+  .benefits ul { padding-left: 18px; color: #475569; } /* list styling */
+
+  /* ---------- Pricing Cards ---------- */
+  .pricing { margin: 40px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; } /* two pricing columns */
+  .price-card { background: #0f1720; color: white; padding: 22px; border-radius: 12px; } /* dark pricing box */
+  .price-card h3 { margin: 0 0 12px 0; } /* title spacing */
+  .price { font-size: 28px; font-weight: 800; margin: 8px 0; } /* price number */
+  .price-features { font-size: 14px; opacity: 0.9; } /* list of features text */
+  .price-cta { margin-top: 12px; display: inline-block; background: #06a67f; padding: 10px 16px; border-radius: 8px; color: white; text-decoration: none; font-weight: 700; } /* call-to-action button */
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 48px; padding: 28px 0; color: #334155; } /* footer spacing and color */
+  .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } /* simple three-column footer */
+  .small { font-size: 13px; color: #64748b; } /* muted small print */
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px) { /* when screen is narrow */
+    .hero-grid, .two-col { grid-template-columns: 1fr; } /* stack columns vertically */
+    .services-grid { grid-template-columns: 1fr; } /* services stack */
+    .pricing { grid-template-columns: 1fr; } /* pricing stack */
+    nav ul { display: none; } /* hide desktop nav on small screens */
+    .container { width: 94%; } /* small adjustment */
+  }
+
+  </style> <!-- end of CSS -->
+</head>
+
+<body> <!-- page visible content starts here -->
+
+  <header> <!-- top navigation area -->
+    <div class="container nav"> <!-- container centers the nav -->
+      <div class="logo">Prodmast</div> <!-- site logo / brand name -->
+
+      <nav> <!-- main navigation links -->
+        <ul>
+          <li><a href="#">Home</a></li> <!-- link to home section -->
+          <li><a href="#">About</a></li> <!-- link to about section -->
+          <li><a href="#services">Services</a></li> <!-- link to services on the page -->
+          <li><a href="#contact">Contact</a></li> <!-- link to contact area -->
+        </ul>
+      </nav>
+
+      <a class="cta" href="#">Sign Up</a> <!-- prominent sign up button -->
+    </div>
+  </header>
+
+  <main class="container"> <!-- main wrapper with fixed max width -->
+
+    <section class="hero"> <!-- hero / top promotional area -->
+      <div class="hero-grid"> <!-- two-column hero layout -->
+
+        <div> <!-- left column with headline and buttons -->
+          <h1>The Future of Manufacturing with <span style="color:#0b6b55">Latest Technology</span></h1> <!-- big headline -->
+          <p>Expert tech to elevate your manufacturing. Let's take your business further.</p> <!-- small subtitle -->
+
+          <div class="hero-buttons"> <!-- button group -->
+            <a class="btn-primary" href="#">Get Started</a> <!-- primary button -->
+            <a class="btn-outline" href="#">Try Demo</a> <!-- secondary outline button -->
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:12px; align-items:center"> <!-- rating row -->
+            <div style="font-weight:800; color:#0b6b55">★ 5.0</div> <!-- star rating -->
+            <div class="small">from 80+ reviews</div> <!-- small supporting text -->
+          </div>
+        </div>
+
+        <aside class="hero-cards"> <!-- right column with stats cards -->
+          <div class="card"> <!-- card #1 -->
+            <div class="stat">100+</div> <!-- large stat number -->
+            <div class="stat-sub">Our Esteemed Clients</div> <!-- stat description -->
+          </div>
+
+          <div class="card"> <!-- card #2 -->
+            <div class="stat">1951+</div> <!-- big projects stat -->
+            <div class="stat-sub">Total Projects</div> <!-- small text -->
+          </div>
+
+          <div class="card"> <!-- card #3 -->
+            <div class="stat">6+</div> <!-- years stat -->
+            <div class="stat-sub">Years of Service</div> <!-- description -->
+          </div>
+        </aside>
+
+      </div> <!-- end hero-grid -->
+    </section> <!-- end hero -->
+
+    <section id="services" class="services"> <!-- services band with dark background -->
+      <div class="services-grid"> <!-- grid of service boxes -->
+        <div class="service"><h3>Production and Assembly</h3><p>Details on production processes and product types.</p></div> <!-- service 1 -->
+        <div class="service"><h3>Custom Manufacturing</h3><p>Design and customization options for clients.</p></div> <!-- service 2 -->
+        <div class="service"><h3>Quality Control</h3><p>Procedures and systems to ensure product quality.</p></div> <!-- service 3 -->
+        <div class="service"><h3>Technology & Innovation</h3><p>Latest manufacturing tech and automation options.</p></div> <!-- service 4 -->
+        <div class="service"><h3>Packaging & Logistics</h3><p>Shipping and distribution support.</p></div> <!-- service 5 -->
+        <div class="service"><h3>Consulting</h3><p>Market research and strategy services.</p></div> <!-- service 6 -->
+      </div>
+    </section>
+
+    <section class="two-col"> <!-- benefits and illustration region -->
+      <div class="benefits"> <!-- left content card with benefits list -->
+        <h2>Key Benefits of Our System for Your Business Efficiency</h2> <!-- section heading -->
+        <ul>
+          <li><strong>Boosting Quality with Tech</strong> — advanced tools help get top product quality.</li> <!-- benefit 1 -->
+          <li><strong>Optimization of Production</strong> — reduce costs and increase throughput.</li> <!-- benefit 2 -->
+          <li><strong>AI-Driven Production</strong> — leverage data and automation for better results.</li> <!-- benefit 3 -->
+        </ul>
+      </div>
+
+      <div> <!-- right side illustration placeholder -->
+        <div style="background:linear-gradient(180deg,#ecfdf5,#e6faf2); border-radius:12px; padding:24px; box-shadow:0 10px 30px rgba(2,6,8,0.04)"> <!-- faux chart box -->
+          <div style="font-weight:800; font-size:20px; color:#052b25">Total Projects</div> <!-- mini title -->
+          <div style="margin-top:10px; font-size:28px; font-weight:800;">1951+</div> <!-- big number -->
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing"> <!-- pricing section with two columns -->
+      <div class="price-card"> <!-- starter package -->
+        <h3>Starter</h3> <!-- plan title -->
+        <div class="price">$39 <span style="font-size:14px; font-weight:600">/ month</span></div> <!-- price amount -->
+        <div class="price-features"> <!-- features list -->
+          <ul>
+            <li>Production up to 10,000 units per month</li>
+            <li>24/7 technical support</li>
+            <li>Access to dashboard</li>
+          </ul>
+        </div>
+        <a class="price-cta" href="#">Get Started</a> <!-- CTA for this plan -->
+      </div>
+
+      <div class="price-card"> <!-- enterprise package -->
+        <h3>Enterprise</h3> <!-- plan title -->
+        <div class="price">$99 <span style="font-size:14px; font-weight:600">/ month</span></div> <!-- price amount -->
+        <div class="price-features"> <!-- features list -->
+          <ul>
+            <li>Unlimited production units</li>
+            <li>Dedicated account manager</li>
+            <li>Predictive optimization</li>
+          </ul>
+        </div>
+        <a class="price-cta" href="#">Get Started</a> <!-- CTA for enterprise -->
+      </div>
+    </section>
+
+  </main> <!-- end main container -->
+
+  <footer> <!-- page footer -->
+    <div class="container footer-grid"> <!-- footer columns -->
+      <div>
+        <div class="logo">Prodmast</div> <!-- footer brand -->
+        <div class="small">Our solutions make production faster and cheaper.</div> <!-- footer tagline -->
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <div class="small">About · Customers · Careers</div> <!-- simple links text -->
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <div class="small">email@example.com · (555) 555-5555</div> <!-- contact details -->
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
